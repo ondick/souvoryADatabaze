@@ -7,7 +7,7 @@ import java.util.List;
 
 public class    Main {
     public static void main(String[] args) throws SQLException, IOException {
-        final String URL = "jdbc:mysql://localhost/souboros";
+        final String URL = "jdbc:mysql://localhost:3306/souboros";
         final String USER = "root";
         final String PASSWORD = "";
 
@@ -51,6 +51,29 @@ public class    Main {
             }
 
             System.out.println("Data byla vložena.\n");
+
+            String nejmladsisql = "SELECT * FROM students ORDER BY age ASC LIMIT 1";
+
+            try (ResultSet rs = stmt.executeQuery(nejmladsisql)){
+                rs.next();
+                System.out.println("Jmeno: "+rs.getString("Name") +
+                        " vek: "+rs.getInt("Age")+" Trida: " +
+                        rs.getString("Class"));
+            }
+            System.out.println("");
+
+            String starsiNez18 = "SELECT * FROM students WHERE age >= 18";
+            try (ResultSet rs = stmt.executeQuery(starsiNez18)){
+                while (rs.next()) {
+                    System.out.println("Jmeno: "+rs.getString("Name") +
+                            " vek: "+rs.getInt("Age")+" Trida: " +
+                            rs.getString("Class"));
+                }
+            }
+
+
+
+
 
         } catch (SQLException e) {
             System.err.println("Nastala chyba při práci s databází.");
